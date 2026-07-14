@@ -1,0 +1,186 @@
+// Curated sample learning resources (same "concierge MVP" approach as
+// opportunities.js). cost is one-time US dollars; hours is estimated
+// total effort; kind is "course" | "certification" | "book" | "youtube".
+
+export const LEARNING_RESOURCES = [
+  {
+    id: "ai-for-everyone",
+    title: "AI for Everyone",
+    kind: "course",
+    provider: "DeepLearning.AI (Coursera)",
+    cost: 0,
+    hours: 8,
+    url: "https://www.coursera.org/learn/ai-for-everyone",
+    tags: ["ai", "machine learning", "career"],
+    description:
+      "The classic non-technical introduction to AI. Explains what machine learning can and cannot do — the exact vocabulary AI PMs use daily.",
+  },
+  {
+    id: "duke-ai-pm",
+    title: "AI Product Management Specialization",
+    kind: "course",
+    provider: "Duke University (Coursera)",
+    cost: 49,
+    hours: 60,
+    url: "https://www.coursera.org/specializations/ai-product-management",
+    tags: ["product management", "ai", "machine learning", "data analysis"],
+    description:
+      "A multi-course path covering how to scope, build, and ship machine-learning products. The closest thing to a degree for your exact target role.",
+  },
+  {
+    id: "stanford-ai-healthcare",
+    title: "AI in Healthcare Specialization",
+    kind: "course",
+    provider: "Stanford University (Coursera)",
+    cost: 79,
+    hours: 40,
+    url: "https://www.coursera.org/specializations/ai-healthcare",
+    tags: ["healthcare", "ai", "clinical workflows", "regulatory knowledge"],
+    description:
+      "Covers how AI enters clinical practice, including safety, ethics, and regulation. Pairs perfectly with your clinical background.",
+  },
+  {
+    id: "google-ai-essentials",
+    title: "Google AI Essentials",
+    kind: "course",
+    provider: "Google (Coursera)",
+    cost: 49,
+    hours: 10,
+    url: "https://www.coursera.org/learn/google-ai-essentials",
+    tags: ["ai", "prompt engineering", "productivity"],
+    description:
+      "Hands-on with everyday AI tools, including writing effective prompts — a skill employers now list by name.",
+  },
+  {
+    id: "inspired-book",
+    title: "Inspired: How to Create Tech Products Customers Love",
+    kind: "book",
+    provider: "Marty Cagan",
+    cost: 30,
+    hours: 12,
+    url: "https://www.svpg.com/books/inspired-how-to-create-tech-products-customers-love-2nd-edition/",
+    tags: ["product management", "product roadmap", "stakeholder management"],
+    description:
+      "The single most-recommended product management book. Explains how strong product teams actually work.",
+  },
+  {
+    id: "continuous-discovery",
+    title: "Continuous Discovery Habits",
+    kind: "book",
+    provider: "Teresa Torres",
+    cost: 28,
+    hours: 10,
+    url: "https://www.producttalk.org/",
+    tags: ["user research", "product management", "discovery"],
+    description:
+      "The modern playbook for user research: how to talk to users weekly and turn interviews into product decisions.",
+  },
+  {
+    id: "cracking-pm-interview",
+    title: "Cracking the PM Interview",
+    kind: "book",
+    provider: "Gayle McDowell & Jackie Bavaro",
+    cost: 35,
+    hours: 15,
+    url: "https://www.crackingthepminterview.com/",
+    tags: ["career", "interview", "product management"],
+    description:
+      "The standard prep book for PM interviews — question types, frameworks, and how to tell your career-change story.",
+  },
+  {
+    id: "cspo-cert",
+    title: "Certified Scrum Product Owner (CSPO)",
+    kind: "certification",
+    provider: "Scrum Alliance",
+    cost: 500,
+    hours: 16,
+    url: "https://www.scrumalliance.org/get-certified/product-owner-track/certified-scrum-product-owner",
+    tags: ["agile", "product management", "certification"],
+    description:
+      "A two-day certification course on agile product ownership. One of the few PM certifications employers actually recognize.",
+  },
+  {
+    id: "product-school-youtube",
+    title: "Product School — full lectures playlist",
+    kind: "youtube",
+    provider: "YouTube (free)",
+    cost: 0,
+    hours: 20,
+    url: "https://www.youtube.com/@ProductSchoolSanFrancisco",
+    tags: ["product management", "career", "interview"],
+    description:
+      "Hundreds of free recorded talks by working PMs. Great background listening to absorb how PMs think and speak.",
+  },
+  {
+    id: "sql-mode",
+    title: "SQL Tutorial for Data Analysis",
+    kind: "course",
+    provider: "Mode Analytics",
+    cost: 0,
+    hours: 12,
+    url: "https://mode.com/sql-tutorial",
+    tags: ["sql", "data analysis"],
+    description:
+      "A free, browser-based SQL course using realistic datasets. SQL is the #1 hard skill that separates PM candidates.",
+  },
+  {
+    id: "ab-testing-udacity",
+    title: "A/B Testing",
+    kind: "course",
+    provider: "Udacity (free course)",
+    cost: 0,
+    hours: 15,
+    url: "https://www.udacity.com/course/ab-testing--ud257",
+    tags: ["a/b testing", "data analysis"],
+    description:
+      "How companies run controlled experiments to decide what ships. Built by Google experimenters.",
+  },
+  {
+    id: "prompt-engineering-short",
+    title: "Prompt Engineering short courses",
+    kind: "course",
+    provider: "DeepLearning.AI (free)",
+    cost: 0,
+    hours: 3,
+    url: "https://www.deeplearning.ai/short-courses/",
+    tags: ["prompt engineering", "ai"],
+    description:
+      "Short, hands-on lessons on getting reliable results from large language models — increasingly listed in AI PM job postings.",
+  },
+  {
+    id: "public-speaking-uw",
+    title: "Dynamic Public Speaking Specialization",
+    kind: "course",
+    provider: "University of Washington (Coursera)",
+    cost: 49,
+    hours: 40,
+    url: "https://www.coursera.org/specializations/public-speaking",
+    tags: ["presentation skills", "communication"],
+    description:
+      "Structured practice for presenting and demoing with confidence — the core daily skill of a clinical application specialist.",
+  },
+  {
+    id: "instructional-design-basics",
+    title: "Learning How to Teach Adults",
+    kind: "youtube",
+    provider: "YouTube (free)",
+    cost: 0,
+    hours: 5,
+    url: "https://www.youtube.com/results?search_query=adult+learning+principles+clinical+educator",
+    tags: ["clinical education", "presentation skills", "communication"],
+    description:
+      "Adult-learning principles (andragogy) for clinical educators: how experienced professionals actually absorb new tools and techniques.",
+  },
+  {
+    id: "gtm-playlist",
+    title: "Go-to-Market Strategy playlist",
+    kind: "youtube",
+    provider: "YouTube (free)",
+    cost: 0,
+    hours: 6,
+    url: "https://www.youtube.com/results?search_query=go+to+market+strategy+product",
+    tags: ["go-to-market", "product management"],
+    description:
+      "How products get launched and sold — the commercial side of PM work that clinical backgrounds rarely cover.",
+  },
+];
