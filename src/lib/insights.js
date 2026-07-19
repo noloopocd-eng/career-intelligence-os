@@ -30,6 +30,17 @@ export function countItems(lists) {
     .sort((a, b) => b.count - a.count);
 }
 
+// Picks which track to show first: the one matching the user's target
+// job, or the first track as a fallback.
+export function defaultTrackId(profile, tracks) {
+  if (profile && profile.targetJob) {
+    const targetStems = textToStems(profile.targetJob);
+    const hit = tracks.find((track) => tagMatches(track.id, targetStems));
+    if (hit) return hit.id;
+  }
+  return tracks[0].id;
+}
+
 // Splits employer-demanded skills into ones the user already shows
 // evidence of (profile + resume) and ones they're missing.
 export function analyzeSkillGap(profile, postings) {

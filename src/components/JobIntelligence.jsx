@@ -1,5 +1,7 @@
-import { JOB_POSTINGS } from "../data/jobPostings.js";
-import { countItems, relevantPostings } from "../lib/insights.js";
+import { useState } from "react";
+import { JOB_POSTINGS, TRACKS } from "../data/jobPostings.js";
+import { countItems, defaultTrackId } from "../lib/insights.js";
+import TrackPicker from "./TrackPicker.jsx";
 
 // A horizontal bar per item, sized by how many postings mention it.
 function BarList({ items, total }) {
@@ -24,7 +26,12 @@ function BarList({ items, total }) {
 }
 
 function JobIntelligence({ profile }) {
-  const postings = relevantPostings(profile, JOB_POSTINGS);
+  const [trackId, setTrackId] = useState(() =>
+    defaultTrackId(profile, TRACKS)
+  );
+
+  const track = TRACKS.find((t) => t.id === trackId);
+  const postings = JOB_POSTINGS.filter((p) => p.track === trackId);
   const total = postings.length;
   const skills = countItems(postings.map((p) => p.skills));
   const tools = countItems(postings.map((p) => p.tools));
@@ -34,16 +41,15 @@ function JobIntelligence({ profile }) {
     <div className="finder">
       <h2>Job Intelligence</h2>
       <p className="form-intro">
-        What {total} recent postings for{" "}
-        {profile ? (
-          <>
-            roles like <strong>{profile.targetJob}</strong>
-          </>
-        ) : (
-          "healthcare product and clinical roles"
-        )}{" "}
-        actually ask for — so you study what the market rewards, not what
-        sounds impressive.
+        What employers actually ask for, one career path at a time — so you
+        study what the market rewards, not what sounds impressive.
+      </p>
+
+      <TrackPicker tracks={TRACKS} activeId={trackId} onChange={setTrackId} />
+
+      <p className="results-count">
+        Analyzing {total} recent postings for{" "}
+        <strong>{track.label}</strong> roles
       </p>
 
       <section className="intel-section">
@@ -66,9 +72,9 @@ function JobIntelligence({ profile }) {
           <>
             <BarList items={certifications} total={total} />
             <p className="card-description">
-              Only {certifications.reduce((sum, c) => sum + c.count, 0)} of{" "}
-              {total} postings mention a certification at all — skills and
-              projects carry more weight.
+              {certifications.reduce((sum, c) => sum + c.count, 0)} of {total}{" "}
+              postings mention a certification — worth noting alongside skills
+              and projects.
             </p>
           </>
         )}

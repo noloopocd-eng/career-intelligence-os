@@ -3,6 +3,16 @@
 // matched and counted consistently. `track` groups postings by role
 // type so analysis can be filtered to the user's target job.
 
+// The career tracks this dataset covers. Components use these to let
+// the user compare paths side by side.
+export const TRACKS = [
+  { id: "ai product manager", label: "AI Product Manager" },
+  {
+    id: "clinical application specialist",
+    label: "Clinical Application Specialist (Ultrasound)",
+  },
+];
+
 export const JOB_POSTINGS = [
   {
     id: "philips-ultrasound-pm",

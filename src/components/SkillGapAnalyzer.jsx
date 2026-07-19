@@ -1,7 +1,8 @@
-import { JOB_POSTINGS } from "../data/jobPostings.js";
+import { useState } from "react";
+import { JOB_POSTINGS, TRACKS } from "../data/jobPostings.js";
 import { LEARNING_RESOURCES } from "../data/learningResources.js";
 import { PROJECT_IDEAS, FALLBACK_PROJECT_IDEA } from "../data/projectIdeas.js";
-import { analyzeSkillGap, relevantPostings } from "../lib/insights.js";
+import { analyzeSkillGap, defaultTrackId } from "../lib/insights.js";
 import { matchScore, textToStems } from "../lib/matching.js";
 
 // Finds the learning resource whose tags best cover the given skill.
@@ -20,6 +21,10 @@ export function findCourseFor(skillName) {
 }
 
 function SkillGapAnalyzer({ profile }) {
+  const [trackId, setTrackId] = useState(() =>
+    defaultTrackId(profile, TRACKS)
+  );
+
   if (!profile) {
     return (
       <div className="finder">
@@ -32,10 +37,16 @@ function SkillGapAnalyzer({ profile }) {
     );
   }
 
-  const { have, missing, totalPostings } = analyzeSkillGap(
-    profile,
-    relevantPostings(profile, JOB_POSTINGS)
-  );
+  // One analysis per career track, so the user can compare paths.
+  const analyses = TRACKS.map((track) => ({
+    ...track,
+    gap: analyzeSkillGap(
+      profile,
+      JOB_POSTINGS.filter((p) => p.track === track.id)
+    ),
+  }));
+  const active = analyses.find((a) => a.id === trackId);
+  const { have, missing, totalPostings } = active.gap;
   const totalSkills = have.length + missing.length;
   const topMissing = missing.slice(0, 3);
   const hasResume = Boolean(profile.resumeText && profile.resumeText.trim());
@@ -44,9 +55,8 @@ function SkillGapAnalyzer({ profile }) {
     <div className="finder">
       <h2>Skill Gap Analyzer</h2>
       <p className="form-intro">
-        Your profile vs. the {totalSkills} skills demanded across{" "}
-        {totalPostings} sample postings for roles like{" "}
-        <strong>{profile.targetJob}</strong>.
+        How ready you are for each career path — click a path to see its full
+        breakdown.
       </p>
 
       {!hasResume && (
@@ -56,9 +66,38 @@ function SkillGapAnalyzer({ profile }) {
         </p>
       )}
 
+      <div className="compare-grid">
+        {analyses.map((a) => {
+          const aTotal = a.gap.have.length + a.gap.missing.length;
+          const percent =
+            aTotal > 0 ? Math.round((a.gap.have.length / aTotal) * 100) : 0;
+          return (
+            <button
+              key={a.id}
+              className={
+                a.id === trackId ? "compare-card active" : "compare-card"
+              }
+              onClick={() => setTrackId(a.id)}
+            >
+              <span className="compare-label">{a.label}</span>
+              <span className="compare-score">
+                {a.gap.have.length} of {aTotal} skills · {percent}% ready
+              </span>
+              <span className="progress-track">
+                <span
+                  className="progress-fill"
+                  style={{ width: `${percent}%` }}
+                />
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
       <p className="gap-headline">
-        You already show evidence of <strong>{have.length}</strong> of{" "}
-        <strong>{totalSkills}</strong> in-demand skills.
+        For <strong>{active.label}</strong>: you already show evidence of{" "}
+        <strong>{have.length}</strong> of <strong>{totalSkills}</strong>{" "}
+        in-demand skills (from {totalPostings} postings).
       </p>
 
       <div className="gap-columns">
@@ -95,8 +134,9 @@ function SkillGapAnalyzer({ profile }) {
       <section className="intel-section">
         <h3>Fastest ways to close the gap</h3>
         <p className="card-description">
-          Your top {topMissing.length} missing skills, ranked by employer
-          demand — each with a course and a portfolio project.
+          Your top {topMissing.length} missing skills for {active.label},
+          ranked by employer demand — each with a course and a portfolio
+          project.
         </p>
         <ul className="opportunity-list">
           {topMissing.map((skill) => {
